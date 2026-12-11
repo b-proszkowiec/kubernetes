@@ -25,3 +25,29 @@ envsubst '${DOMAIN}' \
   < wildcard-certificate.yaml \
   | kubectl apply -f -
 ```
+
+## 2. Create a ingress routes for selected containers
+
+- home-assitant
+
+```bash
+envsubst '${DOMAIN}' \
+  < home-assistant.yaml \
+  | kubectl apply -f -
+```
+
+- openspeedtest
+
+```bash
+envsubst '${DOMAIN}' \
+  < speedtest.yaml \
+  | kubectl apply -f -
+```
+
+- jenkins
+
+```bash
+envsubst '${DOMAIN}' \
+  < jenkins.yaml \
+  | kubectl apply -f -
+```

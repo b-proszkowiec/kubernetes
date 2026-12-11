@@ -10,3 +10,5 @@ spec:
     kind: ClusterIssuer
   dnsNames:
     - "*.${DOMAIN}"
+    - "*.ld.${DOMAIN}"
+    - "*.lc.${DOMAIN}"
