@@ -1,0 +1,15 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: traefik-common-cert
+  namespace: kube-system
+spec:
+  secretName: common-certificate-secret
+  issuerRef:
+    name: cloudflare-cluster-issuer
+    kind: ClusterIssuer
+  dnsNames:
+    - "*.lc.${DOMAIN}"
+    - "*.ls.${DOMAIN}"
+    - "*.es.${DOMAIN}"
+    - "*.${DOMAIN}"
