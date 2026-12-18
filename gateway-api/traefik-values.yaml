@@ -1,0 +1,50 @@
+gateway:
+  enabled: true
+  listeners:
+    web:
+      port: 80
+      protocol: HTTP
+    websecure:
+      port: 443
+      protocol: HTTPS
+      namespacePolicy:
+        from: All
+      certificateRefs:
+        - name: common-certificate-secret
+          kind: Secret
+
+ports:
+  web:
+    port: 80
+    expose:
+      default: true
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+
+  websecure:
+    port: 443
+    expose:
+      default: true
+
+affinity:
+  nodeAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 5
+        preference:
+          matchExpressions:
+            - key: raspberrypi5.preferred
+              operator: In
+              values:
+                - "true"
+
+providers:
+  kubernetesCRD:
+    enabled: true
+  kubernetesIngress:
+    enabled: true
+  kubernetesGateway:
+    enabled: true

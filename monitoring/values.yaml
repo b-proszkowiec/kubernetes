@@ -8,7 +8,7 @@ alertmanager:
     enabled: true
     ingressClassName: traefik
     hosts:
-      - cluster.${DOMAIN}
+      - monitoring.ls.${DOMAIN}
     paths:
       - /alertmanager
 
@@ -43,10 +43,10 @@ grafana:
     enabled: true
     ingressClassName: traefik
     hosts:
-      - cluster.${DOMAIN}
+      - monitoring.ls.${DOMAIN}
     path: /grafana
   env:
-    GF_SERVER_ROOT_URL: "https://cluster.${DOMAIN}/grafana/"
+    GF_SERVER_ROOT_URL: "https://monitoring.ls.${DOMAIN}/grafana/"
     GF_SERVER_SERVE_FROM_SUB_PATH: "true"
   persistence:
     enabled: true
@@ -64,14 +64,18 @@ grafana:
     tlsConfig: {}
     scrapeTimeout: 30s
 
-prometheusOperator:
+prometheus:
   ingress:
     enabled: true
     ingressClassName: traefik
     hosts:
-      - cluster.${DOMAIN}
+      - monitoring.ls.${DOMAIN}
     paths:
       - /prometheus
+  prometheusSpec:
+    routePrefix: /prometheus
+
+prometheusOperator:
   prometheusSpec:
     retention: 15d
     routePrefix: /prometheus
