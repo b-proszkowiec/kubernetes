@@ -1,37 +1,46 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: local-http
+  name: ha-local
   namespace: local-services
 spec:
   ports:
     - port: 8123
-  clusterIP: None
 ---
-apiVersion: v1
-kind: Endpoints
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
 metadata:
-  name: local-http
+  name: ha-local
   namespace: local-services
-subsets:
+  labels:
+    kubernetes.io/service-name: ha-local
+    endpointslice.kubernetes.io/managed-by: manual
+addressType: IPv4
+ports:
+  - protocol: TCP
+    port: 8123
+endpoints:
   - addresses:
-      - ip: 192.168.0.200
-    ports:
-      - port: 8123
+      - "192.168.0.200"
+    conditions:
+      ready: true
 ---
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
-  name: local-http
+  name: ha-route
   namespace: local-services
 spec:
-  entryPoints:
-    - websecure
-  routes:
-    - match: Host(`ha.lc.${DOMAIN}`)
-      kind: Rule
-      services:
-        - name: local-http
+  parentRefs:
+    - name: traefik-gateway
+      namespace: kube-system
+      sectionName: websecure
+      kind: Gateway
+
+  hostnames:
+    - ha.lc.${DOMAIN}
+
+  rules:
+    - backendRefs:
+        - name: ha-local
           port: 8123
-  tls:
-    secretName: wildcard-certificate-secret

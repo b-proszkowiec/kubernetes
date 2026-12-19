@@ -26,16 +26,12 @@ kubectl create namespace jellyfin \
   --dry-run=client -o yaml | kubectl apply -f -
 ```
 
-## 2. Create the certificate and IngressRoute
+## 2. Create a HTTP Route
 
 Apply the certificate and Traefik IngressRoute manifests:
 
 ```bash
-envsubst '${DOMAIN}' < jellyfin-certificate.yaml \
-  | kubectl apply -f -
-
-envsubst '${DOMAIN}' < ingress-route.yaml \
-  | kubectl apply -f -
+envsubst '${DOMAIN}' < http-route.yaml | kubectl apply -f -
 ```
 
 ## 3. Create the Longhorn PersistentVolumeClaim if it doesn't exist (complete the Longhorn section first):
@@ -78,22 +74,6 @@ Verify the deployment:
 kubectl get pods -n jellyfin
 kubectl get svc -n jellyfin
 kubectl rollout status deployment/jellyfin-nas -n jellyfin
-```
-
-## 5. Verify the certificate
-
-Check the certificate status:
-
-```bash
-kubectl get certificates -n jellyfin
-```
-
-The certificate should eventually report `READY=True`.
-
-To inspect certificate events and conditions:
-
-```bash
-kubectl describe certificates -n jellyfin
 ```
 
 ## Failover / Data Recovery

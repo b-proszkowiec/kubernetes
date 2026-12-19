@@ -85,20 +85,10 @@ helm status nextcloud-nas -n nextcloud
 kubectl get pods,svc,pvc -n nextcloud
 ```
 
-## 5. Configure the certificate and IngressRoute
-
-Apply the certificate and Traefik IngressRoute manifests:
+## 5. Create a HTTP Route
 
 ```bash
-envsubst '${DOMAIN}' < nextcloud-certificate.yaml | kubectl apply -f -
-envsubst '${DOMAIN}' < ingress-route.yaml | kubectl apply -f -
-```
-
-Verify the certificate status:
-
-```bash
-kubectl get certificates -n nextcloud
-kubectl describe certificates -n nextcloud
+envsubst '${DOMAIN}' < http-route.yaml | kubectl apply -f -
 ```
 
 # Management and Maintenance.

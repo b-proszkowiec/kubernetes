@@ -18,36 +18,22 @@ source ../.env
 set +a
 ```
 
-## 1. Create a wildcard certificate
-
-```bash
-envsubst '${DOMAIN}' \
-  < wildcard-certificate.yaml \
-  | kubectl apply -f -
-```
-
-## 2. Create a ingress routes for selected containers
+## 1. Create HTTP Routes for selected containers
 
 - home-assitant
 
 ```bash
-envsubst '${DOMAIN}' \
-  < home-assistant.yaml \
-  | kubectl apply -f -
+envsubst '${DOMAIN}' < home-assistant.yaml | kubectl apply -f -
 ```
 
 - openspeedtest
 
 ```bash
-envsubst '${DOMAIN}' \
-  < speedtest.yaml \
-  | kubectl apply -f -
+envsubst '${DOMAIN}' < speedtest.yaml | kubectl apply -f -
 ```
 
 - jenkins
 
 ```bash
-envsubst '${DOMAIN}' \
-  < jenkins.yaml \
-  | kubectl apply -f -
+envsubst '${DOMAIN}' < jenkins.yaml | kubectl apply -f -
 ```

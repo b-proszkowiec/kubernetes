@@ -33,8 +33,6 @@ Make sure the `nfs-csi` StorageClass is available in the cluster:
 kubectl get storageclass nfs-csi
 ```
 
-
-
 ## Installation
 
 ```bash

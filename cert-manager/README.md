@@ -62,15 +62,7 @@ envsubst '${CF_EMAIL} ${ACME_EMAIL}' \
   | kubectl apply -f -
 ```
 
-## 6. Configure Traefik
-
-```bash
-helm upgrade traefik traefik/traefik \
-  --namespace kube-system \
-  --values traefik-values.yaml
-```
-
-## 7. Verify the installation
+## 6. Verify the installation
 
 Check the cert-manager pods:
 

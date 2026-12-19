@@ -17,7 +17,7 @@ kubectl create namespace longhorn-system
 - Install the Longhorn application via Helm:
 
 ```
-helm install longhorn longhorn/longhorn -n longhorn-system --values values.yaml
+helm upgrade --install longhorn longhorn/longhorn -n longhorn-system --values values.yaml
 ```
 
 - Enable daily backup:
@@ -26,10 +26,8 @@ helm install longhorn longhorn/longhorn -n longhorn-system --values values.yaml
 kubectl apply -f daily-backup.yaml
 ```
 
-## Ingress route
+## Create a HTTP Route
 
-- Check if you already set ingress in the values.yaml. If not run:
-
-```
-kubectl apply -f ingressroute.yaml
+```bash
+envsubst '${DOMAIN}' < http-route.yaml | kubectl apply -f -
 ```
